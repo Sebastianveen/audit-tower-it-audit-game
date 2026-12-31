@@ -1,0 +1,59 @@
+name: Something is wrong
+description: A wrong answer, an unclear explanation, or something in the game that does not work
+title: "Mistake: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for telling me. You don't need to be a programmer, and short answers are fine.
+
+        **Please don't write real exam questions here.** Not from an exam you took, not from memory, not "almost the same". They would be removed at once. And please leave out names and records from your job, because everybody can read this page.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of mistake is it?
+      options:
+        - A wrong answer or a wrong explanation
+        - A text that is hard to understand
+        - A typing mistake
+        - Something does not work
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Where is it?
+      description: The number of the floor, or the name of the page or game.
+      placeholder: "Floor 12, second question of the fight"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: For a question, the first few words of it help me to find it. For something that does not work, say what you tapped and what happened then.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How do you know it?
+      description: A link to a public page is best. Please explain it in your own words and don't copy from a book or a standard.
+    validations:
+      required: false
+  - type: input
+    id: device
+    attributes:
+      label: Your device and browser
+      description: Only needed if something does not work.
+      placeholder: "Android phone, Chrome"
+    validations:
+      required: false
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send it
+      options:
+        - label: My text holds no real exam question and nothing secret from my job.
+          required: true
